@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RIVER & RIVERPTS 实时价格与收益计算器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">💧</div>
+        <div class="brand-text"><span data-i18n="title">RIVER & RIVERPTS 实时价格与收益计算器</span></div>
+      </div>
+      <div class="header-actions">
+        <a class="invite-link" href="https://app.river.inc/?ref=xiogdmonng81069" target="_blank" rel="noopener">🔗 <span data-i18n="invite">我的邀请链接</span></a>
+        <div class="lang-switcher">
+          <label for="langSelect" data-i18n="language">语言</label>
+          <select id="langSelect" aria-label="Language">
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" aria-labelledby="contractsTitle">
+        <h2 id="contractsTitle" data-i18n="contracts">合约地址</h2>
+        <div class="contracts">
+          <div class="contract">
+            <div class="label">RIVER</div>
+            <code id="riverCA">0xfc6be825925b7a83d131e33b46efef9084f0e014</code>
+            <div class="actions">
+              <button class="btn" data-copy="#riverCA" data-i18n="copy">复制</button>
+              <a class="btn link" id="riverView" href="https://etherscan.io/address/0xfc6be825925b7a83d131e33b46efef9084f0e014" target="_blank" rel="noopener" data-i18n="view">查看</a>
+            </div>
+          </div>
+          <div class="contract">
+            <div class="label">RIVERPTS</div>
+            <code id="riverptsCA">0xda7ad9dea9397cffddae2f8a052b82f1484252b3</code>
+            <div class="actions">
+              <button class="btn" data-copy="#riverptsCA" data-i18n="copy">复制</button>
+              <a class="btn link" id="riverptsView" href="https://etherscan.io/address/0xda7ad9dea9397cffddae2f8a052b82f1484252b3" target="_blank" rel="noopener" data-i18n="view">查看</a>
+            </div>
+          </div>
+        </div>
+        <p class="muted" data-i18n="explorerNote">注：区块链网络未指定，以上链接为 Etherscan 占位，若非以太坊主网请自行更换链上浏览器。</p>
+      </section>
+
+      <section class="card" aria-labelledby="binanceSettingsTitle">
+        <h2 id="binanceSettingsTitle" data-i18n="settings">币安行情设置</h2>
+        <div class="settings-grid">
+          <div class="setting">
+            <label for="riverSymbol" data-i18n="riverSymbol">RIVER 币安交易对</label>
+            <input id="riverSymbol" type="text" placeholder="RIVERUSDT" />
+            <small class="muted" data-i18n="binanceHint">示例：RIVERUSDT（价格来源：api.binance.com）</small>
+          </div>
+          <div class="setting">
+            <label for="ptsSymbol" data-i18n="ptsSymbol">RIVERPTS 币安交易对</label>
+            <input id="ptsSymbol" type="text" placeholder="RIVERPTSUSDT" />
+            <small class="muted" data-i18n="binanceHint">示例：RIVERPTSUSDT（若无上市则将显示不可用）</small>
+          </div>
+          <div class="setting align-end">
+            <button id="saveSymbols" class="btn primary" data-i18n="save">保存</button>
+            <button id="refreshNow" class="btn" data-i18n="refreshNow">立即刷新</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="livePricesTitle">
+        <h2 id="livePricesTitle" data-i18n="livePrices">实时价格（60 秒自动更新）</h2>
+        <div class="prices-grid">
+          <div class="price-card">
+            <div class="price-header">
+              <span class="token">RIVER</span>
+              <span class="countdown"><span data-i18n="countdown">倒计时</span>: <span id="riverCountdown">60</span>s</span>
+            </div>
+            <div class="price-value" id="riverPrice">--</div>
+            <div class="price-meta" id="riverUpdated">—</div>
+          </div>
+          <div class="price-card">
+            <div class="price-header">
+              <span class="token">RIVERPTS</span>
+              <span class="countdown"><span data-i18n="countdown">倒计时</span>: <span id="ptsCountdown">60</span>s</span>
+            </div>
+            <div class="price-value" id="ptsPrice">--</div>
+            <div class="price-meta" id="ptsUpdated">—</div>
+          </div>
+        </div>
+        <p class="muted" data-i18n="sourceNote">价格源：币安官方 API api.binance.com/api/v3/ticker/price</p>
+      </section>
+
+      <section class="card" aria-labelledby="chartsTitle">
+        <h2 id="chartsTitle" data-i18n="charts">价格曲线</h2>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">RIVER</div>
+            <canvas id="riverChart" height="120"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">RIVERPTS</div>
+            <canvas id="ptsChart" height="120"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="calculatorTitle">
+        <h2 id="calculatorTitle" data-i18n="calculator">收益计算器</h2>
+        <div class="calculator-grid">
+          <div class="calc-field">
+            <label for="ptsQty" data-i18n="ptsQty">RIVERPTS 数量</label>
+            <input id="ptsQty" type="number" min="0" step="0.0001" value="0" />
+          </div>
+          <div class="calc-field">
+            <label for="stakeDay" data-i18n="stakeDay">质押天数（带日期）</label>
+            <select id="stakeDay"></select>
+          </div>
+          <div class="calc-field">
+            <label for="predictedRiverPrice" data-i18n="predictedPrice">预测 RIVER 价格（USDT）</label>
+            <input id="predictedRiverPrice" type="number" min="0" step="0.00000001" value="0" />
+          </div>
+        </div>
+        <div class="calc-output">
+          <div class="output-item">
+            <div class="label" data-i18n="dayRatio">当日兑换比例</div>
+            <div class="value" id="selectedRatio">—</div>
+          </div>
+          <div class="output-item">
+            <div class="label" data-i18n="earnings">预测收益（USDT）</div>
+            <div class="value" id="predictedEarnings">—</div>
+          </div>
+        </div>
+        <p class="muted" data-i18n="earningsFormula">收益 = PTS 数量 × 该日兑换比例 × 预测 RIVER 价格</p>
+      </section>
+
+      <section class="card" aria-labelledby="scheduleTitle">
+        <h2 id="scheduleTitle" data-i18n="schedule">分日兑换比例与估值（从第 25 天开始，每 20 天一行）</h2>
+        <div class="table-wrap">
+          <table id="scheduleTable">
+            <thead>
+              <tr>
+                <th data-i18n="day">天数</th>
+                <th data-i18n="date">日期</th>
+                <th data-i18n="ratio">兑换比例</th>
+                <th data-i18n="derivedPrice">对应 PTS 单价（USDT）</th>
+                <th data-i18n="earningsNow">以当前 RIVER 价格的收益（USDT）</th>
+                <th data-i18n="roi">收益率</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="muted" data-i18n="scheduleRules">规则：不显示第 25 天之前；按 20 天间隔；末尾若距最后一天不足 10 天则直接显示第 180 天。</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>© 2025</span>
+      <span class="sep">•</span>
+      <span data-i18n="footerNote">本页面仅做数据展示，不构成投资建议。</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./i18n.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

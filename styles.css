@@ -1,0 +1,93 @@
+:root{
+  --bg:#0b1020;
+  --card:#111833;
+  --text:#e8ecf3;
+  --muted:#9aa7bd;
+  --primary:#5aa7ff;
+  --accent:#79f2c0;
+  --danger:#ff7a7a;
+  --warning:#ffd166;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background: radial-gradient(1200px 600px at 20% -10%, #1a2448 0%, transparent 60%),
+             radial-gradient(1200px 600px at 120% 10%, #0c1634 0%, transparent 60%),
+             var(--bg);
+}
+
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 20px;border-bottom:1px solid #1c254a;backdrop-filter: blur(8px);
+  position:sticky;top:0;z-index:10;background: rgba(9,14,30,0.6);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{font-size:24px}
+.brand-text{font-weight:700}
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.invite-link{
+  color:#0b0;text-decoration:none;font-weight:700;background:rgba(121,242,192,0.15);
+  padding:6px 10px;border-radius:8px;border:1px solid rgba(121,242,192,0.3);
+}
+.invite-link:hover{background:rgba(121,242,192,0.25)}
+.lang-switcher{display:flex;align-items:center;gap:8px}
+select, input, button{font:inherit}
+
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid #202b56;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.muted{color:var(--muted);font-size:12px}
+.btn{background:#1a2550;color:var(--text);border:1px solid #28418a;border-radius:8px;padding:8px 12px;cursor:pointer}
+.btn.link{background:transparent}
+.btn.primary{background:linear-gradient(135deg,#3b82f6,#22d3ee);border:none}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.contracts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contract{display:flex;flex-direction:column;gap:6px}
+.contract .label{font-weight:600}
+.contract code{background:#0c142f;border:1px solid #1e2a5a;padding:6px 8px;border-radius:6px;word-break:break-all}
+.contract .actions{display:flex;gap:8px}
+
+.settings-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.setting{display:flex;flex-direction:column;gap:6px}
+.setting.align-end{justify-content:end}
+input[type="text"], input[type="number"], select{
+  background:#0c142f;border:1px solid #1e2a5a;color:var(--text);padding:8px 10px;border-radius:8px
+}
+
+.prices-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.price-card{background:#0c142f;border:1px solid #1e2a5a;border-radius:12px;padding:12px}
+.price-header{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.price-value{font-size:28px;font-weight:700;margin-top:8px}
+.price-meta{color:var(--muted);font-size:12px;margin-top:4px}
+
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chart-card{background:#0c142f;border:1px solid #1e2a5a;border-radius:12px;padding:12px}
+.chart-header{color:var(--muted);margin-bottom:8px}
+
+.calculator-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.calc-field{display:flex;flex-direction:column;gap:6px}
+.calc-output{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.output-item{background:#0c142f;border:1px solid #1e2a5a;border-radius:12px;padding:12px}
+.output-item .label{color:var(--muted);font-size:12px}
+.output-item .value{font-weight:700;font-size:20px;margin-top:6px}
+
+.table-wrap{overflow:auto}
+#scheduleTable{width:100%;border-collapse:collapse}
+#scheduleTable th,#scheduleTable td{border-bottom:1px solid #1e2a5a;padding:10px;text-align:left}
+#scheduleTable thead th{color:var(--muted);font-weight:600}
+#scheduleTable tbody tr:hover{background:#0e1533}
+
+.app-footer{padding:24px 16px;color:var(--muted);text-align:center}
+.sep{margin:0 8px}
+
+@media (max-width: 900px){
+  .contracts{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:1fr}
+  .prices-grid{grid-template-columns:1fr}
+  .charts-grid{grid-template-columns:1fr}
+  .calculator-grid{grid-template-columns:1fr}
+  .calc-output{grid-template-columns:1fr}
+}
