@@ -1,0 +1,30 @@
+*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b0f17;color:#eaeef5}
+.app-header{padding:20px 16px;border-bottom:1px solid #1b2230;background:linear-gradient(180deg,#0f1420,#0b0f17)}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{margin:0;font-size:20px}
+.subtitle{opacity:.8;font-size:12px;margin-top:4px}
+.lang-switch button{background:#121a29;color:#eaeef5;border:1px solid #24324a;border-radius:8px;padding:8px 10px;cursor:pointer}
+.lang-switch button.active{background:#1e2a41}
+.contracts{margin-top:10px;display:grid;gap:6px;color:#b6c2da}
+.ref-link{display:inline-block;margin-top:12px;padding:10px 14px;background:#1e2a41;border:1px solid #2b3a58;border-radius:10px;color:#7dd3fc;text-decoration:none;font-weight:600}
+.prices{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.price-card{background:#111827;border:1px solid #263246;padding:10px 14px;border-radius:10px;min-width:140px}
+.price-card .label{font-size:12px;opacity:.8}
+.price-card .value{font-size:20px;font-weight:700;margin-top:4px}
+.refresh{margin-left:auto;opacity:.9}
+.container{max-width:1100px;margin:0 auto;padding:20px 16px}
+.panel{background:#0f1522;border:1px solid #202c42;border-radius:14px;padding:16px 14px;margin-top:16px}
+.charts{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.charts{grid-template-columns:1fr 1fr}}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.calc-grid{grid-template-columns:1fr 1fr 1fr}}
+label{display:grid;gap:6px}
+input,select{background:#0c121f;color:#eaeef5;border:1px solid #2a3a55;border-radius:10px;padding:10px 12px}
+.small{font-size:12px;color:#9fb1ce}
+.result{margin-top:12px;display:flex;gap:22px;flex-wrap:wrap}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #1d2a40;padding:10px 8px;text-align:left}
+th{color:#9fb1ce;font-weight:600}
+.footer{padding:20px 16px;color:#9fb1ce;opacity:.9}
+.error{color:#fca5a5}

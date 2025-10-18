@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>River / RiverPTS Calculator</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>River • RiverPTS</h1>
+        <div class="subtitle" data-i18n="subtitle">实时价格 · 收益计算 · 图表</div>
+      </div>
+      <div class="lang-switch">
+        <button data-lang="zh" class="active">中文</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ko">한국어</button>
+      </div>
+    </div>
+
+    <div class="contracts">
+      <div>
+        <strong data-i18n="river">River</strong> CA: <code>0xfc6be825925b7a83d131e33b46efef9084f0e014</code>
+      </div>
+      <div>
+        <strong data-i18n="riverpts">RiverPTS</strong> CA: <code>0xda7ad9dea9397cffddae2f8a052b82f1484252b3</code>
+      </div>
+    </div>
+
+    <a class="ref-link" href="https://app.river.inc/?ref=xiogdmonng81069" target="_blank" rel="noopener noreferrer" data-i18n="referral">我的邀请链接：app.river.inc/?ref=xiogdmonng81069</a>
+
+    <div class="prices">
+      <div class="price-card">
+        <div class="label">RIVER</div>
+        <div class="value" id="riverPrice">--</div>
+      </div>
+      <div class="price-card">
+        <div class="label">RIVERPTS</div>
+        <div class="value" id="riverptsPrice">--</div>
+      </div>
+      <div class="refresh">
+        <span data-i18n="refreshIn">距离刷新：</span><span id="countdown">60</span>s
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2 data-i18n="chartsTitle">价格曲线</h2>
+      <div class="charts">
+        <canvas id="riverChart" height="120"></canvas>
+        <canvas id="riverptsChart" height="120"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="calcTitle">收益计算器</h2>
+      <div class="calc-grid">
+        <label>
+          <span data-i18n="ptsAmount">RiverPTS 数量</span>
+          <input id="inputPts" type="number" min="0" step="any" placeholder="0" />
+        </label>
+        <label>
+          <span data-i18n="stakeDays">质押天数</span>
+          <select id="inputDays"></select>
+          <div class="small" id="dateRange"></div>
+        </label>
+        <label>
+          <span data-i18n="futurePrice">预测 RIVER 价格</span>
+          <input id="inputFuturePrice" type="number" min="0" step="any" placeholder="0.00" />
+        </label>
+      </div>
+
+      <div class="result">
+        <div><span data-i18n="ratio">兑换比例</span>: <strong id="ratio">-</strong></div>
+        <div><span data-i18n="revenue">收益 (RIVER)</span>: <strong id="revenue">-</strong></div>
+        <div><span data-i18n="revenueFiat">收益价值</span>: <strong id="revenueValue">-</strong></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="intervalTitle">按区间查看（每20天）</h2>
+      <div class="small" data-i18n="intervalNote">从第25天开始显示，最后不足10天直接显示最后一天</div>
+      <div class="table-wrap">
+        <table id="intervalTable">
+          <thead>
+            <tr>
+              <th data-i18n="day">天数</th>
+              <th data-i18n="date">日期</th>
+              <th data-i18n="ratioShort">比例</th>
+              <th data-i18n="rev">收益 (RIVER)</th>
+              <th data-i18n="roi">收益率</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Data: Binance</span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
